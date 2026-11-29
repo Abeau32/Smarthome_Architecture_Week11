@@ -55,11 +55,18 @@ namespace SmartHomeController
             return "NOT RECORDING";
         }
 
+        // override: turning a camera off also stops recording
+        public override void TurnOff()
+        {
+            base.TurnOff();
+            StopRecording();
+        }
+
         // override: replaces SmartDevice.GetStatus() for a SmartSecurityCamera
         public override void GetStatus()
         {
             base.GetStatus();
-            Console.WriteLine($" Resolution: {Resolution}, {GetRecordingStatus()}");
+            Console.WriteLine($"Resolution: {Resolution}, {GetRecordingStatus()}");
         }
 
     }

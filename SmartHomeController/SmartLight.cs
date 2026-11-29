@@ -46,7 +46,7 @@ namespace SmartHomeController
         public override void GetStatus()
         {
             base.GetStatus();
-            Console.WriteLine($"Brightness: {Brightness}, Colour: {Colour}");
+            Console.WriteLine($"Brightness: {Brightness}%, Colour: {Colour}");
         }
 
     }

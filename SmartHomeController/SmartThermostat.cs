@@ -57,7 +57,7 @@ namespace SmartHomeController
         public override void GetStatus()
         {
             base.GetStatus();
-            Console.WriteLine($" Current temperature: {CurrentTemperature}");
+            Console.WriteLine($"Current: {CurrentTemperature}C, Target: {TargetTemperature}C");
         }
 
 

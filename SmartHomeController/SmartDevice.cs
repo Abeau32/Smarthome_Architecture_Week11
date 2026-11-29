@@ -41,7 +41,7 @@ namespace SmartHomeController
         // Methods
         public void TurnOn()
         {
-
+            Status = true;
         }
 
         // virtual: a subclass is ALLOWED to replace this method
@@ -53,7 +53,7 @@ namespace SmartHomeController
 
         public virtual void GetStatus()
         {
-            Console.WriteLine($"Device ID: {DeviceID}, Device Name: {DeviceName}, Status: {(Status ? "On" : "Off")}");  
+            Console.WriteLine($"Device ID: {DeviceID}, Name: {DeviceName}, Status: {(Status ? "ON" : "OFF")}");
         }
     }
 }

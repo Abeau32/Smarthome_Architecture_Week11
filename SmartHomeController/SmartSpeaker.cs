@@ -31,12 +31,11 @@ namespace SmartHomeController
             bool smartSpeakerIsPlaying, 
             int smartDeviceID, 
             string deviceName, 
-            bool DeviceStatus) 
-            : base(smartDeviceID, deviceName, DeviceStatus)
+            bool deviceStatus) 
+            : base(smartDeviceID, deviceName, deviceStatus)
         {
-            SetVolume(volume);
-            IsPlaying = isPlaying;
-
+            SetVolume(smartSpeakerVolume);
+            IsPlaying = smartSpeakerIsPlaying;
         }
 
 
@@ -64,7 +63,14 @@ namespace SmartHomeController
         public override void GetStatus()
         {
             base.GetStatus();
-            Console.WriteLine($" Current smartspeaker volume: {Volume}");
+            Console.WriteLine($"Volume: {Volume}, Playing: {(IsPlaying ? "YES" : "NO")}");
+        }
+
+        // override: turning a speaker off also stops the music
+        public override void TurnOff()
+        {
+            base.TurnOff();
+            StopMusic();
         }
 
     }
